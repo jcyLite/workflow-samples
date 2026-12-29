@@ -10,7 +10,7 @@
 Built a queue fixture and tested the downloaded CSV against the visible rows at two screen widths. Documented the failure, impact, reproduction steps and retest. The original fixture has a deliberate defect to demonstrate that the test catches it.
 
 ### [Booking API behaviour](slots/)
-Tested two clients competing for one slot. Checked retries, conflicting request IDs and the final booking count using a local HTTP service.
+Tested twelve clients competing for one slot. Checked retries, conflicting request IDs and the final booking count using a local HTTP service.
 
 ### [Learning platform integration](learning/)
 Exercised a locally hosted training unit against a simulated learning platform. Checked initial launch, a failed save, completion, relaunch and standalone use.
