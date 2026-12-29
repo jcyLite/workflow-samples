@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One second out of order</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:780px;padding:6vh 5vw;background:#f6f2e8;color:#1a2928;font:17px/1.55 system-ui}
+h1{font:normal clamp(36px,6vw,58px)/1.04 Georgia;margin:15px 0}small{letter-spacing:.13em;font-weight:650;color:#275950}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #315950;background:transparent;padding:7px 12px;border-radius:5px;margin:0 3px 8px 0}
+button[aria-pressed=true]{background:#194a41;color:white}button:focus-visible{outline:3px solid #b44311;outline-offset:2px}
+ol{padding:0;list-style:none}li{border-top:1px solid #9caa9e;padding:13px 0;display:flex;justify-content:space-between;gap:.3em;flex-wrap:wrap}
+code{font-size:clamp(15px,2.55vw,20px)}b{color:#993c16}aside{margin:1em 0;padding:.8em 1em;border-left:4px solid #a14211;background:#f8e5cf}
+aside[data-ok=true]{border-color:#194a41;background:#e0ebdf}footer{border-top:1px solid #9caa9e;padding-top:1em;font-size:14px}
+@media(max-width:520px){li{flex-direction:column}code{font-size:clamp(12px,4vw,16px)}h1{font-size:32px}}
+</style>
+<main>
+<small>FIELD NOTE &nbsp; / &nbsp; DIGITAL ARCHIVES</small>
+<h1>One second out of order</h1>
+<p>A beacon transmits its last signal of the year. One second later, a receiver logs the first signal of the next year. What would a future archivist see after sorting the files by name?</p>
+<div role="group" aria-label="Sort records by">
+<button data-mode="text" aria-pressed="true">Filename</button>
+<button data-mode="time" aria-pressed="false">Time</button>
+<button data-mode="fixed" aria-pressed="false">Five-digit filename</button>
+</div>
+<div aria-live="polite" aria-atomic="true"><ol></ol><aside></aside></div>
+<p>Try an archive you care about. Export two records across a change in year width. Sort them in the tool your successor will use. Does the first event still come first?</p>
+<footer>Two simulated UTC records. The examples use JavaScript’s ISO date output and a simple character-by-character sort. Five digits here are a custom display format for years 00000 through 99999. Keep the original timestamps for exchange.</footer>
+</main>
+<script>
+const first=Date.UTC(9999,11,31,23,59,59)
+const events=[first,first+1000].map((ms,i)=>({ms,label:i?'New year':'Old year',iso:new Date(ms).toISOString()}))
+function filename(row,fixed){
+  const year=new Date(row.ms).getUTCFullYear()
+  if(fixed && (year<0||year>99999))throw RangeError('Year outside display range')
+  const stamp=fixed?String(year).padStart(5,'0')+row.iso.slice(-20):row.iso
+  return stamp.replaceAll(':','-')+'.log'
+}
+function render(mode){
+  for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode))
+  const key=row=>mode==='time'?row.ms:filename(row,mode==='fixed')
+  const sorted=events.slice().sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:0)
+  const list=document.querySelector('ol')
+  list.replaceChildren()
+  for(const row of sorted){
+    const li=document.createElement('li'),code=document.createElement('code')
+    code.textContent=filename(row,mode==='fixed')
+    li.append(code,row.label)
+    list.append(li)
+  }
+  const msg=document.querySelector('aside')
+  msg.dataset.ok=String(sorted[0].ms===first)
+  msg.textContent={text:'Reversed. The plus sign in +010000 sorts before the digit 9. The newer file appears first.',time:'In order. Comparing the two instants works even when the printed years use different widths.',fixed:'In order. Both names use the same five-digit year field. Here 09999 comes before 10000.'}[mode]
+}
+for(const b of document.querySelectorAll('button'))b.onclick=()=>render(b.dataset.mode)
+render('text')
+</script></html>
