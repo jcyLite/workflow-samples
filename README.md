@@ -37,3 +37,7 @@ To reproduce the sample, run `python source.py` then `python course.py` from the
 ## Invoice and receipts
 
 [Quantity reconciliation](receipts/) across split deliveries, retries and a changed receipt line.
+
+## Grocery feeds
+
+[Check package sizes](packs/) while keeping the pack count separate from total weight.
