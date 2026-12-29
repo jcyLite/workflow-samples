@@ -1,0 +1,16 @@
+390 broken Open visible 01,03 exported 01,02,03 BUG DETECTED
+390 broken Closed visible 02 exported 01,02,03 BUG DETECTED
+390 broken Paused export disabled
+390 broken All visible 01,02,03 exported 01,02,03 PASS
+390 fixed Open visible 01,03 exported 01,03 PASS
+390 fixed Closed visible 02 exported 02 PASS
+390 fixed Paused export disabled
+390 fixed All visible 01,02,03 exported 01,02,03 PASS
+1280 broken Open visible 01,03 exported 01,02,03 BUG DETECTED
+1280 broken Closed visible 02 exported 01,02,03 BUG DETECTED
+1280 broken Paused export disabled
+1280 broken All visible 01,02,03 exported 01,02,03 PASS
+1280 fixed Open visible 01,03 exported 01,03 PASS
+1280 fixed Closed visible 02 exported 02 PASS
+1280 fixed Paused export disabled
+1280 fixed All visible 01,02,03 exported 01,02,03 PASS

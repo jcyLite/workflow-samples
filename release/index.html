@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queue export test</title>
+<style>
+body {max-width:38rem;margin:10vh auto;padding:0 1.2rem;background:#f1f5fa;color:#18293a;font:17px/1.55 system-ui}
+button,select{font:inherit;padding:.55rem;border-radius:.4rem;border:1px solid #23536a}
+button{background:#154563;color:white;cursor:pointer}
+table{border-collapse:collapse;width:100%;margin:1.5rem 0}
+td,th{padding:.8rem .2rem;text-align:left;border-bottom:1px solid #b5c3d3}
+</style>
+<h1>Review queue</h1>
+<label>Show <select><option>All</option><option>Open</option><option>Closed</option><option>Paused</option></select></label>
+<table><thead><tr><th>ID</th><th>Topic</th><th>Status</th></tr></thead><tbody></tbody></table>
+<p role="status"></p>
+<button>Export visible rows</button>
+<script>
+const tickets = [['01','Delivery, west','Open'], ['02','Pickup','Closed'], ['03','Change "size"','Open']]
+const filter = document.querySelector('select')
+const button = document.querySelector('button')
+const fixture = new URLSearchParams(location.search).get('fixture')
+function visible() {
+  return tickets.filter(row => filter.value === 'All' || row[2] === filter.value)
+}
+function render() {
+  const rows = visible()
+  const body = document.querySelector('tbody')
+  body.replaceChildren()
+  for (const row of rows) {
+    const tr = body.insertRow()
+    for(const text of row) tr.insertCell().textContent = text
+  }
+  document.querySelector('[role=status]').textContent = rows.length + ' visible'
+  button.disabled = !rows.length
+}
+filter.onchange = render
+button.onclick = () => {
+  const rows = fixture === 'broken' ? tickets : visible()
+  const csv = [['ID','Topic','Status'],...rows].map(row =>
+    row.map(v => '"' + v.replaceAll('"','""') + '"').join(',')
+  ).join('\r\n')
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv'}))
+  a.download = 'queue.csv'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+render()
+</script>
+</html>

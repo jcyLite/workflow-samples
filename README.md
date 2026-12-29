@@ -57,3 +57,7 @@ To reproduce the sample, run `python source.py` then `python course.py` from the
 ## Delivery tracking
 
 [Replay a single-store order](dispatch/) with early, repeated, conflicting and late courier events.
+
+## Release QA
+
+[Compare a filtered view to its downloaded CSV](release/) across a broken and corrected example. [QA project CV](QA-profile.md)
