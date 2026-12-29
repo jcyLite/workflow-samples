@@ -6,6 +6,8 @@ from zoneinfo import ZoneInfo
 
 
 def save(folder, instant, label):
+    if instant.utcoffset() is None:
+        raise ValueError("An explicit UTC offset is required")
     utc = instant.astimezone(timezone.utc)
     local = utc.astimezone(ZoneInfo("Europe/London"))
     stamp = utc.strftime("%Y%m%dT%H%M%SZ")
@@ -21,6 +23,13 @@ def save(folder, instant, label):
 
 
 def run(folder):
+    try:
+        save(folder, datetime(2026, 10, 25, 1, 30), "ambiguous")
+    except ValueError as err:
+        assert str(err) == "An explicit UTC offset is required"
+        assert not list(folder.iterdir())
+    else:
+        raise AssertionError("Accepted a timestamp without an offset")
     london = ZoneInfo("Europe/London")
     times = [datetime(2026, 10, 25, hour, 30, tzinfo=timezone.utc) for hour in (0, 1, 1)]
     local = [t.astimezone(london) for t in times]

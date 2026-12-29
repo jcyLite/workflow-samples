@@ -8,7 +8,8 @@ snapshots both read 01:30 in London, an hour apart. The third arrives in the
 same UTC second as the second snapshot. A filename based only on local clock
 digits loses the distinction in both cases.
 
-The test starts with timezone-aware UTC timestamps. It keeps local time and
+The test rejects an offset-free timestamp before creating a file. Otherwise
+Python could silently assume the host’s local time zone. It then uses UTC inputs. It keeps local time and
 its offset inside each record, then opens a UTC-named file in exclusive
 creation mode. An existing path advances the suffix. The program reads back
 all three records before removing the temporary directory.
