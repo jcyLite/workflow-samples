@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery question</title>
+<style>
+body{font:18px/1.5 system-ui;color:#102e38;max-width:32rem;margin:8vh auto;padding:1.2rem;background:#f7f6ef}
+textarea,button{box-sizing:border-box;font:inherit;border-radius:5px;padding:.7rem}
+textarea{display:block;width:100%;min-height:7rem;margin:.5rem 0 1rem;border:1px solid #526c77}
+button{background:#175544;color:white;border:none;cursor:pointer}button:disabled{opacity:.6}
+[role=alert]{color:#942f1a}
+</style>
+<h1>Ask about delivery</h1>
+<form>
+<label>Question<textarea required name="question"></textarea></label>
+<button>Send question</button>
+<p role="alert"></p><p role="status"></p>
+</form>
+<script>
+const form = document.querySelector('form')
+const button = form.querySelector('button')
+const error = form.querySelector('[role=alert]')
+const statusLine = form.querySelector('[role=status]')
+form.onsubmit = async event => {
+  event.preventDefault()
+  if (button.disabled) return
+  button.disabled = true
+  error.textContent = statusLine.textContent = ''
+  const field = form.elements.question
+  field.readOnly = true
+  try {
+    const res = await fetch('/ticket', {method: 'POST', body: field.value})
+    const data = await res.json()
+    if (!res.ok || !data.ticket) throw new Error('Missing confirmation')
+    statusLine.textContent = 'Received: ' + data.ticket
+    form.reset()
+  } catch {
+    error.textContent = 'No confirmation. Check before retrying.'
+  } finally {
+    field.readOnly = false
+    button.disabled = false
+  }
+}
+</script></html>
