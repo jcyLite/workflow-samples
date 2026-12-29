@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kochi stays · comparison demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ed;color:#143f3d;font:16px/1.45 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:28px 24px}
+header,.row,section,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #bdc9be;padding-bottom:16px;font-weight:650}
+small{font-size:.78rem;letter-spacing:.05em}
+h1,h2,b{font:normal clamp(2rem,5.4vw,3.5rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:0}
+h2,b{font-size:1.75rem}
+nav{margin:28px 0}
+label{display:flex;align-items:center;gap:9px}
+select,button{font:inherit;color:inherit;border-radius:7px;padding:9px 15px;border:1px solid #95aaa0;background:white}
+button{cursor:pointer;padding:12px;background:#134c47;color:white;border:0;font-weight:600}
+button:hover{background:#24635e}
+section{align-items:stretch;gap:20px}
+article{flex:1;border:1px solid #c7d1c9;background:#fffef9;border-radius:14px;overflow:hidden}
+article div{padding:21px}
+article p{color:#506660;font-size:.91rem;margin:9px 0 18px}
+article .row{border-top:1px solid #dae1d9;padding:17px 0}
+article button{width:100%}
+svg{width:100%;height:auto;display:block}
+aside{margin-top:20px;background:#e1ebe3;border-radius:12px;padding:20px;line-height:1.55}
+output{display:block;margin-top:5px}
+footer{margin-top:14px;color:#516960;font-size:13px}
+@media(max-width:640px){main{padding:18px 14px}nav,section{flex-direction:column;align-items:stretch}nav{margin:19px 0}article div{padding:16px}header{font-size:.9rem}}
+</style>
+<main>
+<header><span>KOCHI &nbsp; / &nbsp; INDIA</span><small>Sample stays · Demo</small></header>
+<nav><h1>Where to stay in Kochi</h1><label>Two guests <select aria-label="Nights"><option value="1">1 night</option><option value="2" selected>2 nights</option><option value="3">3 nights</option><option value="7">7 nights</option></select></label></nav>
+<section aria-label="Compare stays">
+<article>
+<svg viewBox="0 0 420 146" aria-hidden="true">
+<path fill="#f2d4aa" d="M0 0H420V146H0Z"/><circle cx="321" cy="55" r="34" fill="#fff4cd"/>
+<path fill="#b26d48" d="M0 116L23 116L23 70L98 26L174 70V116H420V146H0Z"/>
+<path fill="#f8e7ca" d="M37 146V74L98 39L159 74V146M159 80H241V146H159Z"/>
+<path fill="#205653" d="M80 146V96a18 18 0 0 1 36 0V146M180 124V101H194V124M206 124V101H220V124M259 146Q342 109 420 100V146"/>
+<path d="M384 146Q357 87 372 42M372 42Q351 10 311 33Q341 26 372 42Q326 38 325 80Q344 51 372 42Q385 63 409 74Q409 51 372 42Q400 36 420 43Q403 21 372 42" stroke="#205653" stroke-width="5" fill="#205653"/>
+</svg>
+<div><h2>Courtyard room</h2><p>Hotel · Breakfast for two · Daily cleaning</p><span>₹3,200 per night</span>
+<div class="row"><span class="duration"></span><b></b></div><button>Ask about the room</button></div>
+</article>
+<article>
+<svg viewBox="0 0 420 146" aria-hidden="true">
+<path fill="#bbd8d3" d="M0 0H420V146H0Z"/><circle cx="77" cy="54" r="32" fill="#fff7da"/>
+<path fill="#87b3ac" d="M0 101L64 92L92 97L174 87L260 106V146H0Z"/>
+<path stroke="#d4e4d6" stroke-width="3" d="M25 117H112M86 128H188M151 109H200"/>
+<path fill="#faeacf" d="M231 146V36H390V146Z"/><path fill="#cb8158" d="M218 32H404V42H218ZM221 85H400V93H221Z"/>
+<path fill="#2d6462" d="M245 85V53H276V85M288 85V53H320V85M332 85V53H373V85M245 146V103H276V146M288 146V103H320V146M332 146V103H373V146M0 146V128Q42 120 112 146M155 146Q217 104 251 146"/>
+<path stroke="#285552" stroke-width="3" d="M116 93L146 30L172 93M146 30L83 73M146 30L206 57M83 73L145 64L206 57" fill="none"/>
+</svg>
+<div><h2>Harbour flat</h2><p>Serviced apartment · Kitchen · Washer</p><span>₹2,800 per night + ₹600 cleaning per stay</span>
+<div class="row"><span class="duration"></span><b></b></div><button>Ask about the flat</button></div>
+</article>
+</section>
+<aside><strong>Enquiry preview</strong><output aria-live="polite"></output></aside>
+<footer>Illustrative prices before tax. Availability is unconfirmed. This local example never sends a message.</footer>
+</main>
+<script>
+const el = s => document.querySelector(s)
+const money = n => '₹' + n.toLocaleString('en-IN')
+let selected = 1
+function render() {
+  const n = Number(el('select').value)
+  const period = n + (n === 1 ? ' night' : ' nights')
+  document.querySelectorAll('article').forEach((card,i) => {
+    const amount = money(i === 0 ? n * 3200 : n * 2800 + 600)
+    card.querySelector('b').textContent = amount
+    card.querySelector('.duration').textContent = period + ' · subtotal'
+    card.querySelector('button').onclick = () => { selected = i; render(); el("aside").scrollIntoView({block:"nearest"}) }
+    if (i === selected) el('output').textContent = 'Is the ' + card.querySelector('h2').textContent +
+      ' available for two guests for ' + period + '? I see a subtotal of ' + amount +
+      '. Could you confirm the final price including taxes?'
+  })
+}
+el('select').onchange = render
+render()
+</script></html>

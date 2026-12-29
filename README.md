@@ -21,3 +21,7 @@ To reproduce the sample, run `python source.py` then `python course.py` from the
 ## Single-slot booking
 
 [HTTP concurrency test](slots/) for competing requests, retries and conflicting request IDs.
+
+## Stay comparison
+
+[Mobile and desktop example](stays/) with a one-time fee, enquiry preview and 24 browser checks.
