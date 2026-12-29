@@ -29,3 +29,7 @@ To reproduce the sample, run `python source.py` then `python course.py` from the
 ## Campaign handoff
 
 [Browser checks](campaign/) for a shop link, including encoded campaign names and responsive layout.
+
+## Product imports
+
+[Product CSV validation](catalog/) with duplicate, price and stock checks before publishing a listing.
