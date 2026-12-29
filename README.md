@@ -1,0 +1,15 @@
+# Workflow samples
+
+Small, reproducible examples with synthetic data. Created with AI assistance and tested locally.
+
+## Receiving practice
+
+[Source PDF](learning/source.pdf) · [SCORM 1.2 sample ZIP](learning/receiving.zip) · [Test script](learning/check.cjs)
+
+A matching total can hide two inventory errors. The exercise gives feedback on a wrong choice and records completion on the correct one.
+
+![Receiving practice preview](learning/preview.png)
+
+Open the extracted index.html for a standalone preview. Import the ZIP into a SCORM 1.2 test environment to check the integration before deployment. The local test used Chrome and a mock API. It covers a new attempt, a completed relaunch, a failed commit and a standalone preview. This is a demonstration, not a certified package.
+
+To reproduce the sample, run `python source.py` then `python course.py` from the learning directory with ReportLab, pypdf, pypdfium2 and Pillow installed. The conversion uses the known layout of this particular PDF. Run `node check.cjs` with Playwright and Chrome installed to check the lesson.

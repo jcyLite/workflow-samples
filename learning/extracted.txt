@@ -1,0 +1,20 @@
+RECEIVING    /    PRACTICE  01
+Count what matters
+A matching total can hide two inventory errors.
+Item
+Expected
+Received
+Blue mugs
+12
+10
+Red mugs
+8
+10
+Total
+20
+20
+Before you accept a delivery
+Compare each item against its expected quantity. Flag both the shortage
+and the surplus. Ask for a recount before updating stock.
+TRAINING SAMPLE    /    SYNTHETIC DATA
+1 / 1
