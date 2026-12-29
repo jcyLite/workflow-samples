@@ -41,3 +41,7 @@ To reproduce the sample, run `python source.py` then `python course.py` from the
 ## Grocery feeds
 
 [Check package sizes](packs/) while keeping the pack count separate from total weight.
+
+## Parts catalogue
+
+[Supplier part numbers](parts/) with manufacturer-specific review keys, leading zeros and collisions.
