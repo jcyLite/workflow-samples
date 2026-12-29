@@ -1,0 +1,13 @@
+id,role,action,actor,result,buyer_status,store_status,courier,applied_count
+01,merchant,accept,,applied,accepted,accepted,unassigned,1
+02,admin,assign,A,blocked,accepted,accepted,unassigned,1
+03,merchant,ready,,applied,ready,ready,unassigned,2
+02,admin,assign,A,applied,assigned,assigned,A,3
+04,courier,drop,A,out_of_sequence,assigned,assigned,A,3
+05,courier,collect,B,blocked,assigned,assigned,A,3
+06,courier,collect,A,applied,in_transit,released,A,4
+06,courier,collect,A,duplicate,in_transit,released,A,4
+06,courier,drop,A,conflict,in_transit,released,A,4
+07,buyer,cancel,,blocked,in_transit,released,A,4
+08,courier,drop,A,applied,delivered,released,A,5
+09,merchant,ready,,terminal,delivered,released,A,5
