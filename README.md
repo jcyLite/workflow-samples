@@ -17,3 +17,7 @@ To reproduce the sample, run `python source.py` then `python course.py` from the
 ## Quote follow-up lab
 
 [Video, source and browser checks](routing/) for stopping scheduled reminders after a reply or booking.
+
+## Single-slot booking
+
+[HTTP concurrency test](slots/) for competing requests, retries and conflicting request IDs.
