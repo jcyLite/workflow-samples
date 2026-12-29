@@ -69,3 +69,7 @@ To reproduce the sample, run `python source.py` then `python course.py` from the
 ## CSV splitting
 
 [Test a multiline cell on a part boundary](csv-parts/) with JavaScript in Chrome and a second parser in Python.
+
+## Event spaces
+
+[Courtyard seating planner](courtyard/) with a responsive room plan, capacity checks and keyboard interaction.

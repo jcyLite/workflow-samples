@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courtyard • Room planner</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;color:#262e29;background:#fcfaf3;padding:0 5vw;max-width:1400px;font:16px/1.45 system-ui}
+header,footer,figcaption,.step,main{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{padding:24px 0;border-bottom:1px solid #d6d6c4}
+small,figcaption,footer{font:600 12px/1.5 monospace;letter-spacing:.09em;text-transform:uppercase}
+b{font:italic 28px Georgia}
+main{gap:5vw;padding:4vw 0}
+section{flex:1;min-width:0}
+h1{font:normal clamp(40px,4.9vw,78px)/1.03 Georgia;letter-spacing:-.045em;margin:.32em 0}
+p{margin:12px 0 22px;color:#445147}
+figure{margin:0;width:51%;padding:2.4vw;background:#eeebda;border-radius:12px}
+svg{display:block;width:100%}
+figcaption{margin-top:16px;font-size:11px}
+label{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:#275947;margin:0}
+.step{border-block:1px solid #d6d6c4;padding:10px 0;margin-bottom:7px}
+.step div{display:flex;align-items:center}
+button{background:#295a48;color:white;border:none;cursor:pointer;height:44px;width:44px;font:22px system-ui;border-radius:50%}
+button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid #bf461c;outline-offset:3px}
+input[type=number]{font:22px Georgia;background:none;border:0;text-align:center;width:66px;appearance:textfield;color:inherit}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
+output{display:block;color:#225240;background:#e4edde;padding:15px 17px;border-radius:8px;margin-top:13px;min-height:76px}
+output.warn{color:#832e12;background:#fae5d4}
+footer{border-top:1px solid #d6d6c4;padding:20px 0;font-size:11px;color:#586052}
+@media(max-width:760px){main{display:block;padding:28px 0}header{padding:17px 0}figure{width:100%;margin-top:22px;padding:14px}figcaption{font-size:10px}h1{font-size:44px}b{font-size:23px}}
+</style>
+<header><b>Courtyard</b><small>Room planner &nbsp; / &nbsp; 01</small></header>
+<main>
+<section>
+<small>Garden wing &nbsp; · &nbsp; Dinner</small>
+<h1>The Olive Hall</h1>
+<p>Plan a seated dinner with eight guests per table. Set aside the centre for dancing or use the whole room.</p>
+<div class="step"><label for="count">Guests</label><div><button id="sub" aria-label="One fewer guest">−</button><input type="number" id="count" min="1" max="999" value="68"><button id="add" aria-label="One more guest">+</button></div></div>
+<label><input type="checkbox" id="floor" checked>Leave space for dancing</label>
+<output for="count floor" aria-live="polite"></output>
+</section>
+<figure><svg viewBox="0 0 500 405" role="img" aria-label="Dining room seating plan">
+<defs>
+<pattern id="tile" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 7L7 0L14 7L7 14Z" stroke="#f8dcc5" fill="none"/></pattern>
+<g id="leaf"><ellipse rx="15" ry="8" fill="#93a37b" transform="rotate(-38)"/><ellipse cx="9" cy="-5" rx="12" ry="6" fill="#507959" transform="rotate(35)"/></g>
+</defs>
+<rect x="15" y="29" width="470" height="350" rx="6" fill="#fdfbf2" stroke="#364739" stroke-width="3"/>
+<path d="M122 29H191M216 29H284M309 29H378M15 125V187M485 125V187M211 379H289" stroke="#eeebda" stroke-width="6"/>
+<g font-family="monospace" font-size="12" text-anchor="middle" fill="#364739"><text x="250" y="16">GARDEN</text><text x="250" y="400">ENTRY</text></g>
+<use href="#leaf" x="40" y="54"/><use href="#leaf" x="458" y="54"/><use href="#leaf" x="40" y="357"/><use href="#leaf" x="458" y="357"/>
+<g id="dance"><rect x="146" y="157" width="208" height="95" rx="4" fill="#d28760"/><rect x="146" y="157" width="208" height="95" rx="4" fill="url(#tile)"/><rect x="188" y="190" width="124" height="29" fill="#fff6df"/><text x="250" y="209" text-anchor="middle" font-family="monospace" font-size="12" fill="#743119">DANCE FLOOR</text></g>
+<g id="tables"></g>
+</svg><figcaption><span>● Seated &nbsp; ○ Free</span><span id="limit"></span></figcaption></figure>
+</main>
+<footer><span>Fictional venue</span><span>Illustrative layout</span></footer>
+<script>
+const $=id=>document.getElementById(id)
+const input=$('count'), out=document.querySelector('output')
+function draw(){
+ const n=input.valueAsNumber, dancing=$('floor').checked, cap=dancing?80:96
+ const valid=Number.isInteger(n)&&n>0&&n<=999
+ $('sub').disabled=!valid||n===1
+ $('add').disabled=!valid||n===999
+ $('dance').style.display=dancing?'':'none'
+ $('limit').textContent=cap+' seats'
+ let taken=0, markup=''
+ for(let i=0;i<12;i++){
+  if(dancing&&(i===5||i===6))continue
+  markup+='<g transform="translate('+(88+108*(i%4))+' '+(96+108*Math.floor(i/4))+')">'
+  markup+='<circle r="29" stroke="#a0ab8d" fill="#e7ead8"/>'
+  for(let j=0;j<8;j++){
+   const full=valid&&taken<n
+   markup+='<rect class="'+(full?'taken':'free')+'" x="-8" y="-42" width="16" height="10" rx="4" transform="rotate('+j*45+')" stroke="#275947" fill="'+(full?'#275947':'none')+'"/>'
+   taken++
+  }
+  markup+='<text y="4" font-family="monospace" font-size="12" fill="#365040" text-anchor="middle">'+(taken/8)+'</text></g>'
+ }
+ $('tables').innerHTML=markup
+ out.className=(!valid||n>cap)?'warn':''
+ out.textContent=!valid?'Enter a whole number from 1 to 999.':n>cap?
+   (n-cap)+' over capacity. '+(dancing&&n<=96?'Remove the dance floor to fit everyone.':'Choose a larger room or reduce the guest count.'):
+   n+(n===1?' guest fits at ':' guests fit at ')+Math.ceil(n/8)+' '+(n<=8?'table':'tables')+'. '+(cap-n)+(cap-n===1?' seat':' seats')+' left in this layout.'
+}
+$('sub').onclick=()=>{input.stepDown();draw()}
+$('add').onclick=()=>{input.stepUp();draw()}
+input.oninput=draw
+$('floor').onchange=draw
+draw()
+</script>
+</html>
