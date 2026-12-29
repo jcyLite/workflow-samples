@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cove lounge chair · Studio study</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#302c24;background:#f8f6ef;font:16px/1.5 system-ui,sans-serif;--cloth:#b55539}
+main{max-width:1110px;margin:auto;padding:3vw}
+header,footer,aside{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #c9c3b7;padding-bottom:16px}
+strong,h1{font:normal 34px/1 Georgia,serif;letter-spacing:-.04em}
+small,legend,footer,aside{font:600 11px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase}
+section{display:grid;grid-template-columns:56% 1fr;align-items:center;gap:6%;margin:32px 0}
+figure{margin:0;background:#ebe4d6;position:relative}
+aside{position:absolute;inset:auto 20px 16px;color:#675e50}
+svg{width:100%;display:block}
+h1{font-size:clamp(60px,8vw,105px);margin:8px 0 0}
+h2{font:italic normal 25px/1.3 Georgia,serif;margin:5px 0 18px}
+p{font-size:15px;color:#635c50;max-width:34ch}
+fieldset{border:none;padding:0;margin:23px 0 16px;display:flex;gap:10px}
+legend{margin-bottom:12px;padding:0}
+label{position:relative;cursor:pointer;display:grid;justify-items:center;gap:7px;min-width:64px;font-size:13px}
+input{appearance:none;width:46px;height:46px;margin:4px;border-radius:50%;background:repeating-linear-gradient(32deg,#fff1 0 1px,transparent 1px 3px),var(--tone);cursor:pointer}
+input:checked{outline:1.6px solid #29251e;outline-offset:3px}
+input:focus-visible{box-shadow:0 0 0 7px #ffc14a}
+output{display:block;padding-top:14px;border-top:1px solid #c9c3b7;font-size:14px;font-weight:550}
+footer{color:#696052;font-size:10px}
+@media(max-width:730px){main{padding:20px}section{grid-template-columns:1fr;gap:22px;margin:20px 0}header strong{font-size:26px}small{font-size:10px}figure svg{max-height:355px}aside{inset:auto 12px 10px;font-size:9px}p{max-width:none}fieldset{margin-top:18px}h2{margin-bottom:8px}}
+</style>
+<main>
+<header><strong>Bay &amp; Alder</strong><small>Furniture studies &nbsp; / &nbsp; 01</small></header>
+<section>
+<figure>
+<svg role="img" aria-label="Front view of the Cove chair" viewBox="0 0 540 500">
+<defs>
+ <linearGradient id="room" x2=".8" y2="1"><stop stop-color="#fcf2d6"/><stop offset="1" stop-color="#d2c6b5"/></linearGradient>
+ <linearGradient id="edge" x2=".1" y2="1"><stop stop-color="white" stop-opacity=".23"/><stop offset=".15" stop-color="white" stop-opacity=".04"/><stop offset=".8" stop-opacity=".05"/><stop offset="1" stop-opacity=".38"/></linearGradient>
+ <linearGradient id="wood"><stop stop-color="#483220"/><stop offset=".5" stop-color="#9b683e"/><stop offset="1" stop-color="#5d3b23"/></linearGradient>
+ <pattern id="weave" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4M1 0v4" stroke="white" opacity=".1"/><path d="M3 0v4" stroke="black" opacity=".07"/></pattern>
+ <radialGradient id="shade"><stop stop-opacity=".32"/><stop offset="1" stop-opacity="0"/></radialGradient>
+ <path id="back" d="M122 257 Q92 86 183 76 Q270 63 357 76 Q448 86 418 257 L385 325 H155Z"/>
+ <rect id="base" x="116" y="262" width="308" height="91" rx="24"/>
+ <rect id="seat" x="139" y="240" width="262" height="67" rx="25"/>
+ <rect id="arm" width="60" height="150" rx="29"/>
+ <g id="chair"><use href="#back"/><use href="#base"/><use href="#seat"/><use href="#arm" x="88" y="193"/><use href="#arm" x="392" y="193"/></g>
+</defs>
+<path fill="url(#room)" d="M0 0h540v500H0z"/>
+<path fill="#fff" opacity=".21" d="M0 0h240L0 288zm275 0h78L0 423v-90z"/>
+<path fill="#ece1cd" opacity=".75" d="M0 357h540v143H0z"/>
+<ellipse cx="277" cy="416" rx="220" ry="29" fill="url(#shade)"/>
+<path fill="url(#wood)" d="M138 330h24l-14 95h-13zm241 0h24l3 95h-13zm-192 0h18l-4 68h-12zm148 0h18l-2 68h-12z"/>
+<use href="#chair" fill="var(--cloth)"/><use href="#chair" fill="url(#weave)"/><use href="#chair" fill="url(#edge)"/>
+<path fill="none" stroke="#472c1b" opacity=".3" d="M151 282Q265 295 389 282 M149 311h242 M95 281v-54q2-26 24-26m326 80v-54q-2-26-24-26"/>
+</svg>
+<aside><span>Front view</span><span id="code"></span></aside>
+</figure>
+<article>
+<small>01 &nbsp; / &nbsp; Lounge chair</small>
+<h1>Cove</h1>
+<h2>A softer landing.</h2>
+<p>A curved back, low arms and a solid oak frame. Choose a fabric to see it on the chair.</p>
+<fieldset><legend>Woven upholstery</legend>
+<label><input type="radio" name="color" value="Clay" style="--tone:#b55539" checked>Clay</label>
+<label><input type="radio" name="color" value="Moss" style="--tone:#626e47">Moss</label>
+<label><input type="radio" name="color" value="Tide" style="--tone:#345b70">Tide</label>
+</fieldset>
+<output aria-live="polite"></output>
+</article>
+</section>
+<footer><span>Fictional collection</span><span>Interactive study</span></footer>
+</main>
+<script>
+const colors = [...document.querySelectorAll('input')]
+function render(){
+  const selected = colors.find(c => c.checked)
+  const ref = 'CV-0' + (colors.indexOf(selected) + 1)
+  document.body.style.setProperty('--cloth',selected.style.getPropertyValue('--tone'))
+  document.querySelector('svg').setAttribute('aria-label','Cove chair in '+selected.value)
+  document.querySelector('output').textContent = 'Cove / '+selected.value+' / '+ref
+  document.querySelector('#code').textContent = ref
+}
+document.querySelector('fieldset').addEventListener('change',render)
+render()
+</script>
+</html>
