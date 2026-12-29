@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldpress · Print workshop</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f8f5ec;color:#1c2923;max-width:1440px;margin:auto;padding:0 5vw;font:17px/1.5 system-ui,sans-serif}
+header,main,footer{display:flex;justify-content:space-between;align-items:center;gap:3vw}
+header{height:90px;border-bottom:1px solid}
+b{font:700 28px Georgia;letter-spacing:-1.3px}
+small{font:600 12px/1.5 monospace;letter-spacing:1.6px;text-transform:uppercase}
+main{padding:5vw 0}article{flex:1}
+figure{width:47%;margin:0;background:#ec6c38}
+svg{width:100%;display:block}
+h1{font:normal clamp(58px,7.5vw,108px)/.94 Georgia;letter-spacing:-.065em;margin:.35em 0}
+p{max-width:36ch;margin:0 0 1.75em}
+button{cursor:pointer;border:0;border-radius:40px;background:#183d33;color:white;font:600 16px system-ui;padding:16px 24px}
+button:hover{background:#265c4b}
+button:focus-visible{outline:3px solid #bc4624;outline-offset:4px}
+footer{border-top:1px solid;padding:20px 0;font:14px monospace}
+dialog{background:#f8f5ec;color:inherit;max-width:min(92%,420px);border:1px solid;padding:30px}
+dialog::backdrop{background:#112d25a6}
+h2{font:32px Georgia;margin:0 0 15px}
+@media(max-width:700px){main{flex-direction:column;align-items:stretch;gap:32px;padding:32px 0}header{height:66px}figure{width:100%}b{font-size:24px}small{font-size:11px}h1{font-size:clamp(48px,14vw,74px)}}
+</style>
+<header><b>Fieldpress✳</b><small>Print workshops</small></header>
+<main>
+<article>
+<small>01 / Block printing</small>
+<h1>Carve a little<br>landscape.</h1>
+<p>Cut a mountain into soft lino, roll on two colours and pull a set of six postcards to take home.</p>
+<button id="open" aria-haspopup="dialog">Workshop details &nbsp; ↗</button>
+</article>
+<figure>
+<svg viewBox="0 0 540 556" role="img" aria-label="Orange sun over green ridges in a hand-cut oval frame">
+<defs>
+<clipPath id="frame"><rect x="53" y="38" width="434" height="480" rx="217"/></clipPath>
+<pattern id="hatch" width="11" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M2 1L3 16" stroke="#eee6c8" stroke-width="2"/></pattern>
+<filter id="paper"><feTurbulence baseFrequency=".55" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<g clip-path="url(#frame)">
+<path fill="#fff4cf" d="M0 0h540v556H0z"/>
+<circle cx="305" cy="197" r="92" fill="#ee5727"/>
+<path fill="#819783" d="M0 275L125 168 206 239 238 221 325 302 451 188 540 239V555H0Z"/>
+<path fill="#173e34" d="M0 311Q70 204 196 291T540 314V560H0Z"/>
+<path fill="url(#hatch)" d="M0 311Q70 204 196 291T540 314V560H0Z"/>
+<path fill="#e7b549" d="M14 342Q194 414 311 328T550 298V545H0Z"/>
+<path fill="#183b31" d="M-10 348Q128 288 268 397T540 365V560H0Z"/>
+<path d="M344 324Q226 379 328 408T283 550L372 556Q490 442 367 413T344 324" fill="#fff4cf"/>
+</g>
+<path d="M0 0H540V556H0Z" filter="url(#paper)" opacity=".23"/>
+</svg>
+</figure>
+</main>
+<footer><span>Studio series</span><span>Sample site · 01</span></footer>
+<dialog aria-labelledby="title"><h2 id="title">At the print table</h2>
+<p>Allow two hours. We supply the tools, ink and paper. Bring a sketch or choose a view from our reference cards.</p>
+<form method="dialog"><button>Close details</button></form></dialog>
+<script>
+document.querySelector('#open').addEventListener('click', () => document.querySelector('dialog').showModal())
+</script>
+</html>

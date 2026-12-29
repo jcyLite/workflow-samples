@@ -49,3 +49,7 @@ To reproduce the sample, run `python source.py` then `python course.py` from the
 ## Support inbox
 
 [Bilingual triage](triage/) separates intent from follow-up eligibility across handoffs and retries.
+
+## Print workshop
+
+[Responsive first screen](folio/) with an original SVG, keyboard checks and three Chrome screenshots.
