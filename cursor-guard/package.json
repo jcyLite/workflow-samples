@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@directus/sdk": "^28.0.0"
+  }
+}
