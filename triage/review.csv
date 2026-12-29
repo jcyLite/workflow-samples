@@ -1,0 +1,17 @@
+row,event,thread,text,label,action
+01,a,1,需要报价,pricing,draft_only
+02,b,1,转人工,human,handoff
+03,c,1,需要报价,pricing,hold
+04,c,1,需要报价,retry,skip
+05,d,2,请勿联系,opt_out,suppress
+06,e,2,需要报价,pricing,hold
+07,f,3,没收到货,support,handoff
+08,g,3,需要报价,pricing,hold
+09,h,4,Please stop,opt_out,suppress
+10,i,5,"Hello, can I get a quote?",pricing,draft_only
+11,j,6,Agent please,human,handoff
+12,k,7,你好,greeting,draft_only
+13,l,8,不用转人工,review,manual_review
+14,m,9,退款，想了解价格,review,manual_review
+15,n,10,报价,pricing,draft_only
+16,n,10,退款,conflict,manual_review

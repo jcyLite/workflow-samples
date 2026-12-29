@@ -45,3 +45,7 @@ To reproduce the sample, run `python source.py` then `python course.py` from the
 ## Parts catalogue
 
 [Supplier part numbers](parts/) with manufacturer-specific review keys, leading zeros and collisions.
+
+## Support inbox
+
+[Bilingual triage](triage/) separates intent from follow-up eligibility across handoffs and retries.
