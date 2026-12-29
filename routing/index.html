@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote follow-up lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101d29;color:#e9f1f5;font:18px/1.42 system-ui}main{max-width:1100px;margin:auto;padding:38px 24px}header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+header,footer,small{font:600 15px monospace;letter-spacing:1px;color:#a1b3c8}header b{color:#8ceac1}h1{font-size:43px;letter-spacing:-1.6px;margin:20px 0 6px}p{margin:0 0 24px;color:#c1cfdf}
+.row{padding:16px 20px;background:#1d3041;margin-bottom:9px;border-radius:8px}strong{width:180px}span{color:#adc5dc;flex:1}em{font:600 17px system-ui;color:#ffcf7c}em.stop{color:#8ceac1}
+button{cursor:pointer;background:#a3f1c7;color:#0e3029;font:650 18px system-ui;padding:12px 20px;border:0;border-radius:7px}button:hover{background:white}button:disabled{opacity:.55}
+.panel{margin:22px 0 18px;padding:18px 20px;background:#f0f5f9;color:#101d29;border-radius:8px;display:flex;align-items:center;gap:22px;min-height:101px}
+.panel b{font:600 18px monospace;white-space:nowrap;color:#146342}.panel div{flex:1;font-weight:530}
+footer{font-size:14px}#reset{background:transparent;color:#d2dfea;text-decoration:underline}
+@media(max-width:660px){.row,.panel{align-items:start;flex-direction:column;gap:6px}h1{font-size:30px}strong{width:auto}header,footer{flex-wrap:wrap}}
+</style>
+<main>
+<header><b>WORKFLOW LAB / 02</b> <small>LOCAL DEMO · SYNTHETIC QUOTES</small></header>
+<h1>When should a reminder stop?</h1>
+<p>Three quotes are due for follow-up at 10:00. Check their latest status before dispatch.</p>
+<div id="board"></div>
+<section class="panel" aria-live="polite"><b id="clock"></b><div id="note"></div></section>
+<footer><button id="run">Next event →</button><button id="reset">Reset</button><div id="counts"></div></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const events=[
+ ['09:58:00','reply',0,'A reply arrives. Hand the conversation to a person.'],
+ ['09:59:59','booking',1,'A booking arrives one second before dispatch. Cancel the reminder.'],
+ ['10:00:00','tick',null,'The timer checks all three quotes. Only the open quote is eligible.'],
+ ['10:00:01','tick',null,'The timer runs again. The same reminder key is already in the outbox.'],
+ ['10:00:02','reply',2,'A reply now stops future follow-ups. Nothing was sent to a real customer.']
+]
+let index,quotes,outbox
+function reset(){
+ index=0;outbox=new Set()
+ quotes=['Furnace repair','Drain service','Roof inspection'].map(name=>({name,state:'Open',last:'Quote issued'}))
+ el('run').disabled=false
+ paint('09:55:00','Follow-ups scheduled. Dispatch is simulated locally.')
+}
+function next(){
+ if(index>=events.length)return
+ const [time,event,i,description]=events[index++]
+ if(event==='tick'){
+  quotes.forEach((q,j)=>{
+   const key=j+'-reminder-1'
+   if(q.state==='Open'&&!outbox.has(key)){
+    outbox.add(key);q.last='First reminder queued'
+   }
+  })
+ }else{
+  quotes[i].state=event==='reply'?'Replied':'Booked'
+  quotes[i].last=event==='reply'?'Customer replied':'Visit booked'
+ }
+ el('run').disabled=index===events.length
+ paint(time,description)
+}
+function paint(time,note){
+ el('clock').textContent=time;el('note').textContent=note
+ el('board').replaceChildren()
+ for (const q of quotes){
+  const row=document.createElement('div');row.className='row'
+  const open=q.state==='Open'
+  row.innerHTML='<strong>'+q.name+'</strong><span>'+q.last+'</span><em class="'+(open?'':'stop')+'">'+(open?(q.last.includes('queued')?'Queued once':'Scheduled'):'Stopped')+'</em>'
+  el('board').append(row)
+ }
+ el('counts').textContent=outbox.size+' QUEUED  /  '+quotes.filter(q=>q.state!=='Open').length+' STOPPED  /  0 SENT'
+}
+el('run').onclick=next;el('reset').onclick=reset;reset()
+</script></html>
