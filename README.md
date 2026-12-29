@@ -33,3 +33,7 @@ To reproduce the sample, run `python source.py` then `python course.py` from the
 ## Product imports
 
 [Product CSV validation](catalog/) with duplicate, price and stock checks before publishing a listing.
+
+## Invoice and receipts
+
+[Quantity reconciliation](receipts/) across split deliveries, retries and a changed receipt line.
