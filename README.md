@@ -25,3 +25,7 @@ To reproduce the sample, run `python source.py` then `python course.py` from the
 ## Stay comparison
 
 [Mobile and desktop example](stays/) with a one-time fee, enquiry preview and 24 browser checks.
+
+## Campaign handoff
+
+[Browser checks](campaign/) for a shop link, including encoded campaign names and responsive layout.
