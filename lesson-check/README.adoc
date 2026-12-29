@@ -1,0 +1,44 @@
+= Does the test require at least one letter?
+
+Run `bash check.bash` with Bash 3.2 or later. This exercise asks whether one
+argument consists entirely of one or more ASCII letters. Real names need
+a much broader policy.
+
+== Reviewer note
+
+Try an explicitly empty argument. The shell counts it as an argument, and
+a pattern ending in `*` can match zero letters. Even when you require a
+letter, grep normally acts on each line. One good line can hide another
+line containing a digit.
+
+For a single-line exercise, use `grep -Ex '[A-Za-z]+'` in the C locale.
+For a Bash argument that could contain a newline, test the entire value.
+
+[source,bash]
+----
+export LC_ALL=C
+if [[ $value =~ ^[A-Za-z]+$ ]]; then
+    printf '%s\n' 'accepted'
+fi
+----
+
+== Check the results
+
+The first result uses grep with zero or more letters per line. The second
+uses the whole-argument test. Zero means a match, one means no match.
+A grep status greater than one is an error and fails this exercise.
+
+----
+case         star whole
+mixed        0 0
+single       0 0
+empty        0 1
+space        1 1
+digit        1 1
+multiline    0 1
+----
+
+Try changing the multiline example to two valid words on separate lines.
+Which test sees the newline?
+
+Original demonstration prepared with OpenAI Codex assistance.
