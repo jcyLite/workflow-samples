@@ -65,3 +65,7 @@ To reproduce the sample, run `python source.py` then `python course.py` from the
 ## Swift search
 
 [Replay a repeated query](search-order/) to see why comparing search text can accept an old response.
+
+## CSV splitting
+
+[Test a multiline cell on a part boundary](csv-parts/) with JavaScript in Chrome and a second parser in Python.

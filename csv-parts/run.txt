@@ -1,0 +1,10 @@
+LF limit 1 parts 1+1+1+1+1 PASS
+LF limit 2 parts 2+2+1 PASS
+LF limit 5 parts 5 PASS
+BOM+CRLF limit 1 parts 1+1+1+1+1 PASS
+BOM+CRLF limit 2 parts 2+2+1 PASS
+BOM+CRLF limit 5 parts 5 PASS
+no final newline limit 1 parts 1+1+1+1+1 PASS
+no final newline limit 2 parts 2+2+1 PASS
+no final newline limit 5 parts 5 PASS
+Header only, unclosed quote and zero limit PASS
