@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First click on a scale drawing</title>
+<style>
+body { margin: 5vw auto; width:min(92%,920px); font: 1rem/1.5 system-ui; color:#163240; }
+#frame { height:300px; background:#23384b; display:grid; place-items:center; cursor:crosshair; }
+#drawing { position:relative; width:min(100%,600px); aspect-ratio:2; background:#e0edf1; }
+#place { position:absolute; left:64%; top:20%; width:26%; height:40%; background:#8adfc2; display:grid; place-items:center; }
+#pin { position:absolute; width:14px; height:14px; background:#982342; border:2px solid white; border-radius:100%; transform:translate(-50%,-50%); pointer-events:none; }
+</style>
+<h1>Where would you collect a parcel?</h1>
+<p>Click once on the map. Resize the window to check the first mark.</p>
+<div id="frame"><div id="drawing"><span id="place">Locker</span><span id="pin" hidden></span></div></div>
+<p><button onclick="location.reload()">Start again</button></p>
+<script>
+const drawing = document.querySelector('#drawing')
+const pin = document.querySelector('#pin')
+drawing.addEventListener('click', event => {
+  const rect = drawing.getBoundingClientRect()
+  pin.style.left = 100 * (event.clientX - rect.left) / rect.width + '%'
+  pin.style.top = 100 * (event.clientY - rect.top) / rect.height + '%'
+  pin.hidden = false
+}, { once:true })
+</script></html>
