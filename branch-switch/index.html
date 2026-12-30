@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switching collection methods</title>
+<style>
+body{max-width:28rem;padding:1.2rem;margin:5vh auto;font:1rem/1.6 system-ui;color:#1f3643}form{padding:1.25rem;background:#edf6fa;border-radius:1rem}
+label,output{display:block}input,select,button{font:inherit;padding:.4rem;box-sizing:border-box;width:100%;margin:4px 0 20px}button{background:#174d64;color:white;border:0;border-radius:6px}output{overflow-wrap:anywhere}
+</style>
+<h1>Order a print</h1>
+<form>
+<label>Order code <input name="order" value="0081" required></label>
+<label>Fulfilment <select name="method"><option>Delivery</option><option>Pickup</option></select></label>
+<div id="panel"><label>Address <input name="address" required></label></div>
+<button>Preview submission</button>
+<output aria-live="polite"></output>
+</form>
+<script>
+const form = document.querySelector('form')
+const panel = document.querySelector('#panel')
+const result = form.querySelector('output')
+const sync = () => {
+  const pickup = form.elements.method.value === 'Pickup'
+  panel.hidden = pickup
+  form.elements.address.disabled = pickup
+  result.textContent = ''
+}
+form.addEventListener('input',sync)
+form.addEventListener('submit', e => {
+  e.preventDefault()
+  result.textContent = JSON.stringify(Object.fromEntries(new FormData(form)))
+})
+sync()
+</script></html>
