@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review a changing list</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6ef;color:#19383a;font:16px/1.5 system-ui}
+main{max-width:850px;margin:7vh auto;padding:0 24px}
+h1{font:normal clamp(32px,6vw,56px) Georgia;margin:0 0 16px}
+small{font-weight:700;letter-spacing:.12em}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+button{background:white;color:inherit;font:inherit;font-weight:550;padding:10px 14px;border:1px solid #a8bbb6;border-radius:8px;cursor:pointer}
+button:hover{background:#e5edea}
+button:focus-visible{outline:3px solid #005ea8;outline-offset:3px}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+article{border:1px solid #bfc7bd;background:white;padding:20px;border-radius:14px}
+article h2{font:normal 26px Georgia;margin:0 0 22px}
+article button{background:#174943;color:white;border:0;position:relative;min-width:140px}
+article button:hover{background:#215f56}
+output{display:block;margin:24px 0;background:#e2ebe4;border-left:5px solid #174943;padding:16px}
+#pin{position:absolute;top:-10px;right:-10px;width:26px;height:26px;line-height:24px;background:#ffd375;color:#182e29;border-radius:50%;box-shadow:0 0 0 2px white}
+@media(max-width:620px){#cards{grid-template-columns:1fr}}
+</style>
+<main>
+<small>LAYOUT REVIEW / 01</small>
+<h1>Which button owns the note?</h1>
+<p>Note 1 belongs to the evening session. Both buttons have the same label. Try moving, removing or duplicating the evening card.</p>
+<nav aria-label="Change the layout">
+<button id="swap">Reverse order</button>
+<button id="drop">Remove evening</button>
+<button id="copy">Copy evening</button>
+<button id="reset">Reset</button>
+</nav>
+<section id="cards" aria-label="Sessions"></section>
+<output id="status"></output>
+</main>
+<script>
+const cards = document.querySelector('#cards')
+const statusLine = document.querySelector('#status')
+const note = {key:'evening', text:'Show the evening start time here.'}
+let order = ['morning','evening']
+function render() {
+  cards.replaceChildren()
+  for (const key of order) {
+    const row = document.createElement('article')
+    const title = document.createElement('h2')
+    title.textContent = key === 'morning' ? 'Morning' : 'Evening'
+    const action = document.createElement('button')
+    action.type = 'button'
+    action.dataset.session = key
+    action.textContent = 'View time'
+    action.onclick = () => {
+      statusLine.textContent = key === 'morning' ? 'Morning starts at 09:00.' : 'Evening starts at 18:00.'
+    }
+    row.append(title,action)
+    cards.append(row)
+  }
+  const matches = [...cards.querySelectorAll('button')].filter(el => el.dataset.session === note.key)
+  if (matches.length !== 1) {
+    statusLine.textContent = matches.length ? 'Review needed: duplicate target.' : 'Review needed: target missing.'
+    return
+  }
+  const pin = document.createElement('span')
+  pin.id = 'pin'
+  pin.setAttribute('aria-hidden','true')
+  pin.textContent = '1'
+  matches[0].append(pin)
+  statusLine.textContent = 'Note 1 · ' + note.text
+}
+document.querySelector('#swap').onclick = () => {order.reverse();render()}
+document.querySelector('#drop').onclick = () => {order = order.filter(k=>k!=='evening');render()}
+document.querySelector('#copy').onclick = () => {order.push('evening');render()}
+document.querySelector('#reset').onclick = () => {order = ['morning','evening'];render()}
+render()
+</script>
+</html>
